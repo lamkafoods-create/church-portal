@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f213d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Church Management OS</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #0f213d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #0f213d 0%, #1e3a5f 100%);
+      color: #ffffff;
+      z-index: 10;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #splash.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #c89423;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .splash-text {
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: 0;
+      display: block;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-live="polite">
+    <div class="splash-spinner"></div>
+    <div class="splash-text">Opening LamkaICI Management Portal...</div>
+  </div>
+
+  <!--
+    REPLACE the src URL below with your deployed Google Apps Script Web App URL
+    (must end with /exec, e.g., https://script.google.com/macros/s/AKfycb.../exec)
+  -->
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbyK5XuHGLgyB1L5eqEnj_1E1Vnm9C74qFZP5MWSDBI4WeN1sx-usIHJW8dwzBPjpvCW/exec"
+    title="Local Church Management Software"
+    allow="camera; clipboard-write; fullscreen"
+    allowfullscreen
+    onload="document.getElementById('splash').classList.add('loaded')"
+  ></iframe>
+
+  <script>
+    // Safety fallback: hide splash after 6s even if slow mobile network delays onload
+    setTimeout(function() {
+      var splash = document.getElementById('splash');
+      if (splash) splash.classList.add('loaded');
+    }, 6000);
+  </script>
+</body>
+</html>
