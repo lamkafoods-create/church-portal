@@ -93,5 +93,11 @@
       if (splash) splash.classList.add('loaded');
     }, 6000);
   </script>
+  <script>
+    if (window.location.search) {
+      var fr = document.getElementById('app-frame');
+      if (fr && fr.src.indexOf('?') === -1) fr.src = fr.src + window.location.search;
+    }
+  </script>
 </body>
 </html>
